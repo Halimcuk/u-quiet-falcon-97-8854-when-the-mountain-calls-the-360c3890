@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1220; color: #dbe7f3;
+    font-family: "Courier New", Courier, monospace; }
+  #app { max-width: 1240px; margin: 0 auto; padding: 10px 14px 6px; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid #24344d; padding-bottom: 6px; margin-bottom: 8px; }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: 2px; color: #ffd166; }
+  #phase { font-size: 14px; color: #9fb4cc; }
+  #main { display: flex; gap: 14px; align-items: flex-start; }
+  #mapcol { flex: 0 0 auto; }
+  #map { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: 0;
+    background: #0d1626; border: 1px solid #24344d; padding: 6px 8px; }
+  #hud { flex: 1 1 340px; min-width: 300px; font-size: 14px; line-height: 1.45; }
+  #hud section { border: 1px solid #24344d; background: #111c2e; padding: 6px 9px; margin-bottom: 7px; }
+  #hud h2 { font-size: 12px; letter-spacing: 2px; color: #7fa8c9; margin: 0 0 3px; text-transform: uppercase; }
+  #hud .quest { font-size: 15px; font-weight: 700; color: #ffd166; }
+  #hud .sub, #hud .clue { color: #c8d6e5; }
+  #hud .gear { white-space: nowrap; }
+  #hud .gear.have { color: #dbe7f3; }
+  #hud .gear.miss { color: #5b6b7f; }
+  #hud .glyph { font-weight: 700; }
+  #hud .hp { color: #ff6b6b; letter-spacing: 1px; }
+  #hud .warm { color: #7fe3f0; }
+  #hud .log { color: #9fb4cc; font-size: 13px; }
+  #hud .changed-banner { border-color: #ffb020; color: #ffd166; font-weight: 700; }
+  #bottom { margin-top: 8px; }
+  #bottom .hint { color: #7fa8c9; font-size: 13px; }
+  .encounter { border: 2px solid #ffb020; background: #1a1405; padding: 10px 14px; }
+  .encounter .enc-title { font-size: 17px; font-weight: 700; color: #ffd166; }
+  .encounter .enc-flavor { color: #c8d6e5; margin: 2px 0 6px; }
+  .encounter .choice { font-size: 15px; margin: 3px 0; }
+  .encounter .choice.blocked { color: #5b6b7f; }
+  .encounter .need { color: #ff6b6b; }
+  .encounter .enc-hint { color: #7fa8c9; font-size: 13px; margin-top: 6px; }
+  footer { border-top: 1px solid #24344d; margin-top: 8px; padding-top: 5px;
+    color: #5b6b7f; font-size: 12px; }
+  #overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(5, 10, 20, .93); z-index: 10; }
+  #overlay .panel { max-width: 640px; text-align: center; padding: 24px; }
+  #overlay h1 { font-size: 34px; letter-spacing: 3px; color: #ffd166; margin: 0 0 10px; }
+  #overlay .tag { font-size: 17px; color: #dbe7f3; }
+  #overlay .controls { font-size: 14px; color: #9fb4cc; line-height: 1.7; }
+  #overlay .press { font-size: 17px; color: #ffd166; font-weight: 700; margin-top: 16px; }
+  #overlay table.stats { margin: 12px auto; border-collapse: collapse; font-size: 15px; text-align: left; }
+  #overlay table.stats td { padding: 3px 14px; border-bottom: 1px solid #24344d; }
+  #overlay table.stats td:first-child { color: #7fa8c9; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>WHEN THE MOUNTAIN CALLS</h1><span id="phase"></span></header>
+  <div id="main">
+    <div id="mapcol"><pre id="map" aria-label="The mountain pass, drawn in ASCII"></pre></div>
+    <aside id="hud" aria-label="Adventurer status"></aside>
+  </div>
+  <div id="bottom"></div>
+  <footer>ASCII art: original, drawn for this game — no third-party art used · A make.fun bounty entry · Seed shown above; every seed is a different mountain.</footer>
+</div>
+<div id="overlay"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
