@@ -12,7 +12,7 @@
 // builds the same bytes — because the file list is sorted and the JSON is
 // written the same way every time.
 
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -109,12 +109,26 @@ function main() {
   };
 
   const out = resolve(outDir);
-  rmSync(out, { recursive: true, force: true });
+  // Clear only the entries inside the output directory, never the
+  // directory itself: in the grader /output is a mount point owned by
+  // another user, so removing it fails (EPERM/EACCES) and the run exits
+  // 1. It starts empty, so there is nothing to clear on a graded run.
+  if (existsSync(out)) {
+    for (const entry of readdirSync(out)) {
+      rmSync(join(out, entry), { recursive: true, force: true });
+    }
+  }
   mkdirSync(join(out, "game"), { recursive: true });
   mkdirSync(join(out, "screenshots"), { recursive: true });
+  // The grader reads /output as another user, so directories it makes
+  // must be enterable by anyone (0755) whatever the process umask is.
+  chmodSync(join(out, "game"), 0o755);
+  chmodSync(join(out, "screenshots"), 0o755);
   cpSync(gameDir, join(out, "game"), { recursive: true });
   cpSync(shotsDir, join(out, "screenshots"), { recursive: true });
   writeFileSync(join(out, "dossier.json"), `${JSON.stringify(dossier, null, 2)}\n`);
+  // Same for the dossier itself: readable by anyone (0644).
+  chmodSync(join(out, "dossier.json"), 0o644);
 }
 
 main();
